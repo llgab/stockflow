@@ -45,6 +45,7 @@ function ProductForm({
     cost_price: "",
     category_id: "",
     minimum_stock: "0",
+    is_active: "true",
   })
 
   const isEditing =
@@ -70,6 +71,20 @@ function ProductForm({
         minimum_stock: String(
           product.minimum_stock,
         ),
+        is_active: String(
+          product.is_active,
+        ),
+      })
+    } else {
+      setForm({
+        sku: "",
+        name: "",
+        description: "",
+        price: "",
+        cost_price: "",
+        category_id: "",
+        minimum_stock: "0",
+        is_active: "true",
       })
     }
   }, [product])
@@ -132,6 +147,8 @@ function ProductForm({
         minimum_stock: Number(
           form.minimum_stock,
         ),
+        is_active:
+          form.is_active === "true",
       }
 
       if (product) {
@@ -217,6 +234,7 @@ function ProductForm({
                 }
                 required
                 maxLength={50}
+                disabled={saving}
               />
             </label>
 
@@ -237,6 +255,7 @@ function ProductForm({
                 }
                 required
                 maxLength={150}
+                disabled={saving}
               />
             </label>
 
@@ -255,6 +274,7 @@ function ProductForm({
                   )
                 }
                 rows={3}
+                disabled={saving}
               />
             </label>
 
@@ -273,6 +293,7 @@ function ProductForm({
                   )
                 }
                 required
+                disabled={saving}
               />
             </label>
 
@@ -296,6 +317,7 @@ function ProductForm({
                   )
                 }
                 required
+                disabled={saving}
               />
             </label>
 
@@ -316,6 +338,7 @@ function ProductForm({
                   )
                 }
                 required
+                disabled={saving}
               >
                 <option value="">
                   {
@@ -355,7 +378,42 @@ function ProductForm({
                     event.target.value,
                   )
                 }
+                disabled={saving}
               />
+            </label>
+
+            <label>
+              {
+                t.productForm
+                  .status
+              }
+
+              <select
+                value={
+                  form.is_active
+                }
+                onChange={(event) =>
+                  updateForm(
+                    "is_active",
+                    event.target.value,
+                  )
+                }
+                disabled={saving}
+              >
+                <option value="true">
+                  {
+                    t.productForm
+                      .active
+                  }
+                </option>
+
+                <option value="false">
+                  {
+                    t.productForm
+                      .inactive
+                  }
+                </option>
+              </select>
             </label>
           </div>
 

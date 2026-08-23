@@ -33,6 +33,8 @@ class ProductCreate(BaseModel):
         default=0,
         ge=0,
     )
+    
+    is_active: bool = True
 
 
 class ProductResponse(BaseModel):

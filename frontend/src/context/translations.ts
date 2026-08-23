@@ -193,6 +193,10 @@ export const translations = {
         "Unable to update product.",
     createError:
         "Unable to create product.",
+
+    status: "Status",
+    active: "Active",
+    inactive: "Inactive",
     },
 
   },
@@ -398,6 +402,9 @@ export const translations = {
         "Não foi possível atualizar o produto.",
     createError:
         "Não foi possível criar o produto.",
+    status: "Status",
+    active: "Ativo",
+    inactive: "Inativo",
     },
   },
 } as const

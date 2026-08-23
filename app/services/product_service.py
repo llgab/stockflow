@@ -23,6 +23,7 @@ def create_product(
         cost_price=product_data.cost_price,
         category_id=product_data.category_id,
         minimum_stock=product_data.minimum_stock,
+        is_active=product_data.is_active,
     )
 
     db.add(product)
@@ -75,7 +76,7 @@ def get_products(
 
     items = (
         query
-        .order_by(Product.id)
+        .order_by(Product.id.desc())
         .offset(offset)
         .limit(limit)
         .all()
@@ -90,7 +91,6 @@ def get_products(
         "limit": limit,
         "pages": pages,
     }
-
 
 def update_product(
     db: Session,
