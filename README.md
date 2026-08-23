@@ -58,10 +58,5 @@ The project combines a responsive administrative interface built with React with
 
 ### Demonstração do Projeto / Project Demonstration
 
-**Desktop:**
+https://github.com/user-attachments/assets/e996a350-c7de-46ef-9319-fdd462d81ce1
 
-*Adicione aqui o link do vídeo ou GIF de demonstração do StockFlow.*
-
-**Mobile:**
-
-*Adicione aqui o link do vídeo ou GIF de demonstração do StockFlow.*
